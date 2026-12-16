@@ -571,3 +571,5 @@ a:active { opacity: .75; }
 @media (max-width: 999px) {
   .exhibit-story .curator-voice { display: none; }
 }
+
+.personal-bio h1 a { display: inline-flex; align-items: center; gap: 6px; pointer-events: auto; }

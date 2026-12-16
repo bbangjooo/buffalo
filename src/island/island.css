@@ -1,0 +1,183 @@
+@font-face {
+  font-family: 'Island';
+  font-weight: 400 1000;
+  font-display: swap;
+  src: url('/fonts/WantedSansVariable.woff2') format('woff2');
+}
+.island {
+  --ink: #10334b;
+  --foam: #fffef8;
+  --sea: #79c8d6;
+  --edge: clamp(22px, 3.6vw, 68px);
+  --shadow: 0 4px 0 #1b637429, 0 7px 18px #13536722;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#76c4d1, #a5e4e5);
+  color: var(--ink);
+  font: 760 16px/1.2 'Island', sans-serif;
+  pointer-events: auto;
+}
+.island[data-light="night"] {
+  --ink: #edf9ff;
+  --sea: #012d51;
+  --foam: #163956;
+  --shadow: 0 4px 0 #001d3066, 0 8px 18px #00102245;
+  background: linear-gradient(#012547,#00365b);
+}
+.island button { font-family: inherit; }
+.island :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.island-top, .island-bottom {
+  position: absolute;
+  right: max(var(--edge), env(safe-area-inset-right));
+  left: max(var(--edge), env(safe-area-inset-left));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.island-top { top: max(4.3dvh, env(safe-area-inset-top)); }
+.island-top h1 button, .island-tools, .island-bottom nav, .island-tour,
+.island-bottom nav a, .island-tools button, .island-pin span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.island-top h1 { margin: 0; font-size: 37px; letter-spacing: -.065em; font-weight: 970; }
+.island-top h1 button { letter-spacing: inherit; color: inherit; }
+.island-top h1 svg { transform: rotate(-8deg); filter: drop-shadow(0 3px 0 #14647633); }
+.island button, .island a { pointer-events: auto; }
+.island-tools { gap: 12px; }
+.island-tools button, .island-pin span, .island-tour {
+  min-height: 46px;
+  min-width: 46px;
+  border-radius: 40px;
+  background: var(--foam);
+  box-shadow: var(--shadow);
+  letter-spacing: -.025em;
+  transition: transform .2s;
+}
+.island-tools button:last-child { padding: 0 21px; }
+.island-canvas, .island-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.island-canvas { cursor: grab; touch-action: none; }
+.island-canvas:active { cursor: grabbing !important; }
+.island-canvas:focus-visible { outline-offset: -4px; }
+.island-chart { pointer-events: none; }
+.island-pin { position: absolute; transform: translateX(-50%); }
+.island-status { position: absolute; width: 100%; text-align: center; bottom: 57%; }
+.island:not([data-place]) .island-chart[data-state="loading"] { visibility: hidden; }
+.island:not([data-place]) .island-chart[data-state="failed"] { display: flex; flex-wrap: wrap; gap: 15px; align-content: center; justify-content: center; }
+.island:not([data-place]) .island-chart[data-state="failed"] button { position: static; transform: none; }
+.island:not([data-place]) .island-chart[data-state="failed"] span::after { display: none; }
+.island-pin:focus-visible { outline: none; }
+.island-pin:focus-visible span { outline: 3px solid var(--ink); outline-offset: 5px; }
+.island-pin span {
+  position: relative;
+  min-height: 45px;
+  padding: 0 19px;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 820;
+  box-shadow: 0 5px 14px #0d32462e;
+  filter: drop-shadow(0 3px 0 #1037462e);
+}
+.island-pin span::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  bottom: -6px;
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  border-radius: 0 0 4px;
+}
+.island-pin.below span::after { bottom: auto; top: -6px; border-radius: 4px 0 0; }
+.island-bottom { bottom: max(4.5dvh, env(safe-area-inset-bottom)); height: 56px; }
+.island-tour {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 18px;
+  min-height: 40px;
+  background: color-mix(in srgb,var(--foam) 80%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.island-tour svg { width: 20px; }
+.island-bottom nav { margin-left: -8px; gap: 2px; }
+.island-bottom nav a { width: 44px; height: 44px; transition: transform .2s; }
+.island-bottom nav svg { width: 27px; height: 27px; }
+.island-compass { width: 94px; }
+.island-reset { margin: -34px -12px 0 0; }
+.island-reset { transform-origin: center; display: flex; align-items: center; justify-content: center; }
+.island-reset:hover { filter: brightness(1.25); }
+.island-panel {
+  --meadow-ink: var(--ink);
+  --meadow-muted: var(--ink);
+  --meadow-reader-paper: var(--foam);
+  --meadow-reader-heading: #71cdd724;
+  --meadow-border: #69acbe55;
+  --meadow-reader-line: #69acbe88;
+  --meadow-accent: var(--ink);
+  --meadow-accent-ink: var(--foam);
+  --meadow-focus: var(--ink);
+}
+.island-panel .guestbook-reader { margin: 0; }
+.island-panel .guestbook-reader h1 { display:none; }
+@media (hover: hover) {
+  .island-tools button:hover, .island-bottom a:hover { transform: translateY(-3px); }
+  .island-pin:hover span { transform: translateY(-5px) scale(1.045); }
+}
+@media (max-width: 820px), (max-height: 640px) {
+  .island-pin span { min-height: 39px; font-size: 15px; padding: 0 14px; gap: 6px; }
+  .island-pin svg { width: 18px; }
+  .island-tools { gap: 8px; }
+  .island-tools button { min-height: 42px; min-width: 42px; }
+  .island-top h1 { font-size: 30px; gap: 7px; }
+  .island-top h1 svg { width: 40px; }
+  .island-tour { font-size: 16px; min-height: 48px; padding: 0 19px; }
+  .island-compass { width: 72px; }
+  .island-reset { margin-top: -19px; }
+}
+@media (max-width: 600px) {
+  .island { --edge: 16px; }
+  .island-tools button:last-child { padding: 0; }
+  .island-tools span { display: none; }
+
+  .island-top h1 { font-size: 26px; }
+  .island-bottom nav { gap: 0; margin-left: -8px; }
+  .island-bottom nav a { width: 36px; }
+  .island-bottom nav svg { width: 22px; }
+  .island-tour { gap: 6px; padding: 0 15px; }
+
+}
+@media (max-width: 365px), (max-height: 490px) {
+  .island-top h1 { font-size: 24px; gap: 5px; }
+  .island-top h1 svg { width: 33px; }
+  .island { --edge: 12px; }
+  .island-tools { gap: 5px; }
+  .island-tools button { min-width: 37px; min-height: 37px; }
+  .island-pin span { font-size: 13px; min-height: 33px; padding: 0 11px; }
+  .island-tour { min-height: 42px; font-size: 14px; }
+  .island-compass { width: 60px; }
+  .island-reset { margin-right: -6px; }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .island-top { top: 9px; }
+  .island-tools span { display: none; }
+  .island-tools button:last-child { padding: 0; }
+  .island-bottom { bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island * { transition: none !important; }
+}

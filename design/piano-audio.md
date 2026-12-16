@@ -49,7 +49,7 @@ The original source bank and score remain unchanged. The recording is an adaptat
 
 ## Interactive keys and caching
 
-Opening the keyboard, sitting at it, or pressing a physical shortcut starts the interactive sample preparation. Merely entering the Piano room or pressing Listen does not create the sample AudioContext or request compact MP3s. The rendered keyboard exposes MIDI 60–83, requiring 18 recordings (roots 60–84, two velocities), rather than the full 60-file bank. `PianoDownloads` fetches only those recordings, at most four low-priority requests at a time. Two decode workers prepare them for interactive playback. Source coverage for the rendered song is independent of this smaller interactive set.
+Opening the island piano starts the sample download. Playing a note creates the AudioContext and decodes the samples. The island keyboard spans MIDI 48–83 and uses 26 recordings (roots 48–84, two velocities). The original room uses the upper two octaves of the same bank. `PianoDownloads` fetches only those recordings, at most four low-priority requests at a time. Two decode workers prepare them for interactive playback. Source coverage for the rendered song is independent of this smaller interactive set.
 
 Byte progress, 30-second per-request inactivity deadlines, one automatic retry, retained successful downloads, and retry of failed decodes without another fetch remain in place. The UI labels these as Piano keys, separate from Piano recording. Disposal aborts pending requests and prevents stale callbacks from refilling caches.
 

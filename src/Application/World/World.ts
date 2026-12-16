@@ -234,6 +234,8 @@ export default class World {
       this.environment.setRoom('developer', true);
       this.ready = true;
       this.syncScreens();
+      const entry = new URLSearchParams(window.location.search);
+      if (entry.get('night') === '1') this.toggleNight();
       this.guide.setReading(true);
       this.application.camera.beginOnboarding();
       this.onboarding = 'writing';

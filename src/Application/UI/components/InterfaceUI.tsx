@@ -252,7 +252,7 @@ const InterfaceUI: React.FC = () => {
     <div className={`room-interface${inSeat ? " room-interface--seated" : ""}`} data-onboarding={inOnboarding ? world.onboarding : 'done'} data-transitioning={world.transitioning || world.artThemeTransitioning ? "true" : "false"}>
       <PianoAssetProgress />
       <aside className="personal-bio" hidden={inReading || inSeat || inCourtyard || inRhythm} aria-label="bbangjo">
-        <h1>bbangjo</h1>
+        <h1><a href={world.night ? "/?night=1" : "/"} title="Return to the island" aria-label="bbangjo · Return to the island"><Icon name="back" />bbangjo</a></h1>
         <div className="profile-links">
           {LINKEDIN_URL && <a className="profile-link bio-linkedin" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="external" /><span className="sr-only"> (new tab)</span></a>}
           <a className="profile-link" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" /><span className="sr-only"> (new tab)</span></a>
@@ -295,7 +295,7 @@ const InterfaceUI: React.FC = () => {
         {unavailable && <div className="scene-status" role={world.error ? "alert" : "status"}>
           <span className="scene-status-icon"><Icon name={world.error ? "warning" : "room"} /></span>
           <p>{world.error || "Getting the space ready."}</p>
-          {world.error ? <div className="status-controls"><button className="retry-control" onClick={() => window.location.reload()}>Reload</button><a className="status-link" href={BLOG}>Visit blog<Icon name="external" /></a></div>
+          {world.error ? <div className="status-controls"><button className="retry-control" onClick={() => window.location.reload()}>Reload</button><a className="status-link" href={BLOG}>Visit blog<Icon name="external" /></a><a className="status-link" href="/">Island map</a></div>
             : <><span className="loading-track"><span /></span>{slowLoading && <a className="status-link" href={BLOG}>Read the blog<Icon name="external" /></a>}</>}
         </div>}
       </main>

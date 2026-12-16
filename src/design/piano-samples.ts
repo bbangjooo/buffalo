@@ -13,8 +13,8 @@ export const PIANO_SAMPLES = PIANO_SAMPLE_ROOTS.reduce<PianoSample[]>((samples, 
   return samples;
 }, []);
 
-// The 3D keyboard exposes MIDI 60–83; the last B uses the nearest C6 root.
-export const PIANO_INTERACTIVE_SAMPLES = PIANO_SAMPLES.filter(sample => sample.midi >= 60 && sample.midi <= 84);
+// The island keyboard exposes MIDI 48–83; the last B uses the nearest C6 root.
+export const PIANO_INTERACTIVE_SAMPLES = PIANO_SAMPLES.filter(sample => sample.midi >= 48 && sample.midi <= 84);
 
 /** Adjacent semitones keep their original pitch; velocity changes timbre as well as gain. */
 export function pianoSampleMix(midi: number, velocity: number): { sample: PianoSample; gain: number }[] {
